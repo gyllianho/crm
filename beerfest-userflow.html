@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>User Flow – Danang Food Tour & Beerfest Event</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f5f7fa;
+    color: #1f2937;
+    margin: 0;
+    padding: 32px 24px;
+    line-height: 1.5;
+  }
+  h1 { font-size: 26px; margin: 0 0 6px; color: #0f172a; }
+  h2 { font-size: 18px; margin: 28px 0 12px; color: #0f172a; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
+  h3 { font-size: 15px; margin: 18px 0 10px; color: #334155; }
+  .subtitle { color: #64748b; font-size: 13px; margin-bottom: 24px; }
+  .container { max-width: 1300px; margin: 0 auto; }
+
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+
+  /* Flow row */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+  .step {
+    flex: 1 1 140px;
+    min-width: 130px;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 8px;
+    padding: 10px 12px;
+    position: relative;
+    font-size: 12.5px;
+  }
+  .step .num {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    text-align: center;
+    line-height: 18px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .step .title { font-weight: 600; color: #1e3a8a; }
+  .step .note { display: block; color: #475569; font-size: 11px; margin-top: 4px; font-style: italic; }
+  .arrow {
+    align-self: center;
+    color: #2563eb;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 0 2px;
+  }
+
+  /* Variants */
+  .step.start { background: #ecfeff; border-color: #67e8f9; }
+  .step.start .title { color: #155e75; }
+  .step.start .num { background: #06b6d4; }
+
+  .step.action { background: #fef3c7; border-color: #fcd34d; }
+  .step.action .title { color: #78350f; }
+  .step.action .num { background: #d97706; }
+
+  .step.end { background: #dcfce7; border-color: #86efac; }
+  .step.end .title { color: #14532d; }
+  .step.end .num { background: #16a34a; }
+
+  .step.event { background: #fae8ff; border-color: #d8b4fe; }
+  .step.event .title { color: #581c87; }
+  .step.event .num { background: #9333ea; }
+
+  /* Info panels */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .meta-item {
+    background: #f8fafc;
+    border-left: 3px solid #6366f1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .meta-item b { color: #4338ca; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .legend .item { display: flex; align-items: center; gap: 6px; }
+  .swatch {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+  .swatch.start { background: #ecfeff; border-color: #67e8f9; }
+  .swatch.action { background: #fef3c7; border-color: #fcd34d; }
+  .swatch.event { background: #fae8ff; border-color: #d8b4fe; }
+  .swatch.normal { background: #eff6ff; border-color: #93c5fd; }
+  .swatch.end { background: #dcfce7; border-color: #86efac; }
+
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .qr-card {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .qr-card h4 { margin: 0 0 6px; font-size: 14px; color: #0c4a6e; }
+  .qr-card p { margin: 0; font-size: 12.5px; color: #075985; }
+
+  .pic-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  .eta-tag {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .flow-label {
+    display: inline-block;
+    background: #1e293b;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>🎉 User Flow – Da Nang Food Tour & Beerfest Event</h1>
+  <p class="subtitle">Bản trực quan hóa các luồng order – cập nhật 12/05/2026</p>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="item"><span class="swatch start"></span> Điểm bắt đầu</div>
+    <div class="item"><span class="swatch normal"></span> Bước thường (User)</div>
+    <div class="item"><span class="swatch event"></span> Tại sự kiện / Helper</div>
+    <div class="item"><span class="swatch action"></span> Hành động quan trọng</div>
+    <div class="item"><span class="swatch end"></span> Kết thúc / Pick Order</div>
+  </div>
+
+  <!-- SECTION 1: FOOD TOUR -->
+  <div class="section">
+    <h2>1. Site Food Tour chính</h2>
+    <div class="meta">
+      <div class="meta-item"><b>URL:</b> shopeefood.vn/danangfoodtour → foodtour.danangfoodmap.vn <span class="pic-tag">PIC: @Tuan Phan</span> <span class="eta-tag">ETA: hôm nay</span></div>
+      <div class="meta-item"><b>Content:</b> HTC, Collection, Store List (đang setup). Pending design Map + ảnh. QC EN/VN <span class="pic-tag">PIC: @Di Le 👻 Vy</span></div>
+      <div class="meta-item"><b>Fee MBW:</b> Tax, Commission, VAT, Service Fee – <b>theo Order level</b></div>
+    </div>
+
+    <h3>🟢 Flow 1 – QR tổng</h3>
+    <div class="flow">
+      <div class="step start"><span class="num">1</span><span class="title">Scan QR tổng</span><span class="note">User tại điểm bất kỳ</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">2</span><span class="title">Mở In-app Collection / Event MBW</span></div>
+      <div class="arrow">→</div>
+      <div class="step action"><span class="num">3</span><span class="title">Order Non-COD</span><span class="note">Thanh toán online</span></div>
+      <div class="arrow">→</div>
+      <div class="step event"><span class="num">4</span><span class="title">Đến quán</span></div>
+      <div class="arrow">→</div>
+      <div class="step end"><span class="num">5</span><span class="title">Swipe to Pick (MBW) / Order Picked (In-app)</span></div>
+    </div>
+
+    <h3>🟢 Flow 2 – QR từng site</h3>
+    <div class="flow">
+      <div class="step start"><span class="num">1</span><span class="title">Scan QR tại quán</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">2</span><span class="title">Mở In-app SDP / Event MBW SDP</span><span class="note">Vào trực tiếp trang quán</span></div>
+      <div class="arrow">→</div>
+      <div class="step action"><span class="num">3</span><span class="title">Order Non-COD</span></div>
+      <div class="arrow">→</div>
+      <div class="step event"><span class="num">4</span><span class="title">Đến quán</span></div>
+      <div class="arrow">→</div>
+      <div class="step end"><span class="num">5</span><span class="title">Swipe to Pick / Order Picked</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: BEERFEST -->
+  <div class="section">
+    <h2>2. Site Beerfest 🍻</h2>
+    <div class="meta">
+      <div class="meta-item"><b>URL:</b> foodtour.danangfoodmap.vn/beerfest <span class="pic-tag">PIC popup 18+: @Mỹ Anh</span></div>
+      <div class="meta-item"><b>Popup 18+:</b> Hiển thị 1 lần duy nhất sau khi login</div>
+      <div class="meta-item"><b>Content:</b> Chờ design combo Beerfest & Nhậu Kit <span class="pic-tag">Setup: @Di Le 👻 Vy</span> <span class="eta-tag">ETA: chị Yến – hôm nay</span></div>
+      <div class="meta-item"><b>Fee MBW:</b> Tax, Commission, VAT, Service Fee – <b>theo SKU level</b></div>
+    </div>
+
+    <h3>🟣 Flow 1 – Schedule Order (In-app, pre-order)</h3>
+    <div class="flow">
+      <div class="step start"><span class="num">1</span><span class="title">Pre-order trên In-app</span><span class="note">Item Collection: 8 quán × 1 combo</span></div>
+      <div class="arrow">→</div>
+      <div class="step action"><span class="num">2</span><span class="title">Order Non-COD</span><span class="note">Auto add Nhậu Kit/combo · Max 2 combo</span></div>
+      <div class="arrow">→</div>
+      <div class="step event"><span class="num">3</span><span class="title">Đến cổng check-in</span><span class="note">Show Order Details Page</span></div>
+      <div class="arrow">→</div>
+      <div class="step event"><span class="num">4</span><span class="title">Helper chụp gửi Zalo</span><span class="note">Product count & check</span></div>
+      <div class="arrow">→</div>
+      <div class="step event"><span class="num">5</span><span class="title">Nhận vòng tay + coupon</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">6</span><span class="title">Merchant prep xong</span></div>
+      <div class="arrow">→</div>
+      <div class="step end"><span class="num">7</span><span class="title">Click Order Picked (In-app)</span></div>
+    </div>
+
+    <h3>🟣 Flow 2 – Instant Order MBW (ngoài Beer Zone)</h3>
+    <div class="flow">
+      <div class="step start"><span class="num">1</span><span class="title">Scan QR ngoài Beer Zone</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">2</span><span class="title">Mở Beerfest MBW site</span><span class="note">1 quán bán 8 combo</span></div>
+      <div class="arrow">→</div>
+      <div class="step action"><span class="num">3</span><span class="title">Order Non-COD</span><span class="note">Auto add Nhậu Kit/combo · Max 2 combo</span></div>
+      <div class="arrow">→</div>
+      <div class="step event"><span class="num">4</span><span class="title">Cổng check-in</span><span class="note">Helper hướng dẫn Swipe to Redeem Kit</span></div>
+      <div class="arrow">→</div>
+      <div class="step event"><span class="num">5</span><span class="title">Nhận vòng tay + coupon</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">6</span><span class="title">Merchant prep xong</span></div>
+      <div class="arrow">→</div>
+      <div class="step end"><span class="num">7</span><span class="title">Click Order Picked (MBW)</span></div>
+    </div>
+
+    <h3>🟣 Flow 3 – Instant Order MBW (trong Beer Zone)</h3>
+    <div class="flow">
+      <div class="step start"><span class="num">1</span><span class="title">Scan QR tại bàn</span><span class="note">User đã ở trong Beer Zone</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">2</span><span class="title">Mở Beerfest MBW site</span><span class="note">1 quán bán 8 combo</span></div>
+      <div class="arrow">→</div>
+      <div class="step action"><span class="num">3</span><span class="title">Order Non-COD</span><span class="note">KHÔNG auto add Nhậu Kit</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">4</span><span class="title">Merchant prep xong</span></div>
+      <div class="arrow">→</div>
+      <div class="step end"><span class="num">5</span><span class="title">Swipe to Pick Order (MBW)</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: QR CODE -->
+  <div class="section">
+    <h2>3. Hệ thống QR Code</h2>
+    <div class="qr-grid">
+      <div class="qr-card">
+        <h4>🔵 1 QR tổng</h4>
+        <p>Dẫn vào main site Food Tour</p>
+      </div>
+      <div class="qr-card">
+        <h4>🟢 59 QR cho 59 nhà</h4>
+        <p>Còn 5 nhà pending BD <br><span class="eta-tag">ETA: 13/5</span></p>
+      </div>
+      <div class="qr-card">
+        <h4>🟣 1 QR cổng Beerfest</h4>
+        <p>Auto add Nhậu Kit vào combo</p>
+      </div>
+      <div class="qr-card">
+        <h4>🟠 1 QR tại bàn Beerfest</h4>
+        <p>Không auto add Nhậu Kit</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: SYSTEM NOTE -->
+  <div class="section">
+    <h2>4. Hệ thống & lưu ý</h2>
+    <div class="meta">
+      <div class="meta-item">✅ Server realtime sync, chịu được <b>~100 orders/giây</b></div>
+      <div class="meta-item">🔄 Đang phát triển flow <b>Out of Stock</b></div>
+      <div class="meta-item" style="border-left-color:#dc2626;">⚠️ Flow <b>Refund</b>: chưa cho buyer/merchant cancel → <b>cần discuss</b></div>
+    </div>
+  </div>
+
+  <p class="subtitle" style="text-align:center; margin-top:20px;">
+    Nhờ các PIC confirm ETA giúp em nha 🙏 — Em cảm ơn ạ!
+  </p>
+</div>
+</body>
+</html>
